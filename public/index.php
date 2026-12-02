@@ -1,19 +1,5 @@
 <?php
-
-setcookie(
-    'language',
-    'fr',
-    time() + (30 * 24 * 60 * 60),
-    "/"
-);
-
-if (isset($_COOKIE['language'])) {
-    $language = $_COOKIE['language'];
-    echo "La langue préférée est : " .
-        htmlspecialchars($language);
-} else {
-    echo "Aucune langue préférée définie.";
-}
+require_once __DIR__ . '/i18n.php'; // langue (cookie) et traductions : doit rester avant tout affichage
 
 const DATABASE_CONFIGURATION_FILE = __DIR__ . '/../config/database.ini';
 
@@ -42,37 +28,41 @@ $results = $stmt->fetchAll();
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Espace Marin</title>
+    <title><?= htmlspecialchars($t['titre_site']) ?></title>
 </head>
 
 <body>
-    <h1>Page d'accueil</h1>
+    <p>
+        <a href="<?= htmlspecialchars(lienLangue('fr')) ?>">Français</a> |
+        <a href="<?= htmlspecialchars(lienLangue('en')) ?>">English</a>
+    </p>
 
-    <p>Bienvenue dans votre espace marin, plus qu'un site, c'est un espace où vous pourrez découvrir et enregistrer vos observations marines !</p>
+    <h1><?= htmlspecialchars($t['titre_accueil']) ?></h1>
+
+    <p><?= htmlspecialchars($t['bienvenue']) ?></p>
 
     <ul>
-        <li><a href="especes.php">Especes</a></li>
-        <li> <a href="connexion.php">Connexion</a></li>
-        <li> <a href="vueEnsemble.php">Vue d'ensemble</a></li>
-        <li><a href="carnetPlonge.php">Carnet de plongée</a></li>
-        <li><a href="especeFav.php">Especes favorites</a></li>
-        <li><a href="observation.php">Observation</a></li>
+        <li><a href="especes.php"><?= htmlspecialchars($t['menu_especes']) ?></a></li>
+        <li><a href="connexion.php"><?= htmlspecialchars($t['menu_connexion']) ?></a></li>
+        <li><a href="vueEnsemble.php"><?= htmlspecialchars($t['menu_vue_ensemble']) ?></a></li>
+        <li><a href="carnetPlonge.php"><?= htmlspecialchars($t['menu_carnet']) ?></a></li>
+        <li><a href="especeFav.php"><?= htmlspecialchars($t['menu_favoris']) ?></a></li>
+        <li><a href="observation.php"><?= htmlspecialchars($t['menu_observation']) ?></a></li>
     </ul>
 
-    <h2>Page d'accueil</h2>
+    <h2><?= htmlspecialchars($t['titre_accueil']) ?></h2>
 
 
-    <h2>Résultats de la base de données :</h2>
+    <h2><?= htmlspecialchars($t['resultats_bdd']) ?></h2>
 
     <ul>
         <?php foreach ($results as $row) { ?>
-            <li>ID: <?= htmlspecialchars($row['nom_commun']) ?>
-            </li>
+            <li><?= htmlspecialchars($t['espece']) ?> : <?= htmlspecialchars($row['nom_commun']) ?></li>
         <?php } ?>
     </ul>
 </body>
