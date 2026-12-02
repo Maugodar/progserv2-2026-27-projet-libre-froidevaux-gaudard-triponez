@@ -1,4 +1,20 @@
 <?php
+
+setcookie(
+    'language',
+    'fr',
+    time() + (30 * 24 * 60 * 60),
+    "/"
+);
+
+if (isset($_COOKIE['language'])) {
+    $language = $_COOKIE['language'];
+    echo "La langue préférée est : " .
+        htmlspecialchars($language);
+} else {
+    echo "Aucune langue préférée définie.";
+}
+
 const DATABASE_CONFIGURATION_FILE = __DIR__ . '/../config/database.ini';
 
 $config = parse_ini_file(DATABASE_CONFIGURATION_FILE, true);

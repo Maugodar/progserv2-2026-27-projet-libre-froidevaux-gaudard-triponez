@@ -1,6 +1,8 @@
 <?php
 // Formulaire de connexion : demande adresse e-mail et mot de passe.
 // Si la personne n'a pas de compte, elle peut en créer un (inscription).
+// Textes et messages d'erreur traduits (FR/EN) selon le cookie 'language' (voir traduction.php).
+require_once __DIR__ . '/traduction.php';
 session_start();
 require_once __DIR__ . '/../src/db/User.php';
 require_once __DIR__ . '/../src/db/UserManager.php';
@@ -59,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { //traitement du formulaire
     $mdp = $_POST['mot_de_passe'] ?? '';
 
     if (!Validateur::emailValide($email)) {
-        $erreurs[] = "Adresse e-mail invalide.";
+        $erreurs[] = $t['err_email'];
     }
 
     if ($action === 'inscription') {
@@ -67,13 +69,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { //traitement du formulaire
         $prenom = Validateur::nettoyer($_POST['prenom'] ?? '');
 
         if (!Validateur::motDePasseValide($mdp)) {
-            $erreurs[] = "Le mot de passe doit contenir au moins 8 caractères.";
+            $erreurs[] = $t['err_mdp_court'];
         }
         if ($nom === '' || $prenom === '') {
-            $erreurs[] = "Nom et prénom obligatoires.";
+            $erreurs[] = $t['err_nom_prenom'];
         }
         if (empty($erreurs) && $repo->emailExiste($email)) {
-            $erreurs[] = "Cette adresse e-mail est déjà utilisée.";
+            $erreurs[] = $t['err_email_utilise'];
         }
         if (empty($erreurs)) {
             $user = new User(null, $nom, $prenom, $email, $mdp);
@@ -91,26 +93,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { //traitement du formulaire
             header('Location: carnetPlonge.php');
             exit;
         }
-        $erreurs[] = "E-mail ou mot de passe incorrect.";
+        $erreurs[] = $t['err_identifiants'];
     }
 }
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion</title>
+    <title><?= htmlspecialchars($t['conn_titre']) ?></title>
 </head>
 
 <body>
-    <a href="index.php">Accueil</a>
+    <p>
+        <a href="<?= htmlspecialchars(lienLangue('fr')) ?>">Français</a> |
+        <a href="<?= htmlspecialchars(lienLangue('en')) ?>">English</a>
+    </p>
+
+    <a href="index.php"><?= htmlspecialchars($t['accueil']) ?></a>
     <?php if (isset($_SESSION['id_utilisateur'])) { ?>
-        <a href="connexion.php?deconnexion=1">Se déconnecter</a>
+        <a href="connexion.php?deconnexion=1"><?= htmlspecialchars($t['deconnexion']) ?></a>
     <?php } ?>
-    <h1>Connexion</h1>
+    <h1><?= htmlspecialchars($t['conn_titre']) ?></h1>
 
     <?php foreach ($erreurs as $e) { ?>
         <p style="color:red"><?= htmlspecialchars($e) ?></p>
@@ -118,19 +125,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { //traitement du formulaire
 
     <form method="post">
         <input type="hidden" name="action" value="connexion">
-        <label>E-mail <input type="email" name="email" required></label><br>
-        <label>Mot de passe <input type="password" name="mot_de_passe" required></label><br>
-        <button type="submit">Se connecter</button>
+        <label><?= htmlspecialchars($t['conn_email']) ?> <input type="email" name="email" required></label><br>
+        <label><?= htmlspecialchars($t['conn_mdp']) ?> <input type="password" name="mot_de_passe" required></label><br>
+        <button type="submit"><?= htmlspecialchars($t['conn_bouton']) ?></button>
     </form>
 
-    <h2>Pas de compte ? Inscris-toi</h2>
+    <h2><?= htmlspecialchars($t['conn_inscription_titre']) ?></h2>
     <form method="post">
         <input type="hidden" name="action" value="inscription">
-        <label>Nom <input type="text" name="nom" required></label><br>
-        <label>Prénom <input type="text" name="prenom" required></label><br>
-        <label>E-mail <input type="email" name="email" required></label><br>
-        <label>Mot de passe <input type="password" name="mot_de_passe" required minlength="8"></label><br>
-        <button type="submit">S'inscrire</button>
+        <label><?= htmlspecialchars($t['conn_nom']) ?> <input type="text" name="nom" required></label><br>
+        <label><?= htmlspecialchars($t['conn_prenom']) ?> <input type="text" name="prenom" required></label><br>
+        <label><?= htmlspecialchars($t['conn_email']) ?> <input type="email" name="email" required></label><br>
+        <label><?= htmlspecialchars($t['conn_mdp']) ?> <input type="password" name="mot_de_passe" required minlength="8"></label><br>
+        <button type="submit"><?= htmlspecialchars($t['conn_sinscrire']) ?></button>
     </form>
 </body>
 

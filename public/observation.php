@@ -3,8 +3,10 @@
  * Page "Observations" : espèces observées par l'utilisateur pendant ses plongées.
  * - Liste les observations, formulaire pour en ajouter, bouton pour en supprimer.
  * Données lues et écrites dans la table Observation.
+ * Textes traduits (FR/EN) selon le cookie 'language' (voir traduction.php).
  * POO : classe Observation + ObservationRepository.
  */
+require_once __DIR__ . '/traduction.php';
 session_start();
 
 if (!isset($_SESSION['id_utilisateur'])) {
@@ -110,46 +112,51 @@ $plongees = $repo->plongees($idUtilisateur);
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Observations</title>
+    <title><?= htmlspecialchars($t['menu_observation']) ?></title>
 </head>
 
 <body>
-    <a href="index.php">Accueil</a>
-    <a href="connexion.php?deconnexion=1">Se déconnecter</a>
-    <h1>Mes observations</h1>
+    <p>
+        <a href="<?= htmlspecialchars(lienLangue('fr')) ?>">Français</a> |
+        <a href="<?= htmlspecialchars(lienLangue('en')) ?>">English</a>
+    </p>
 
-    <h2>Nouvelle observation</h2>
+    <a href="index.php"><?= htmlspecialchars($t['accueil']) ?></a>
+    <a href="connexion.php?deconnexion=1"><?= htmlspecialchars($t['deconnexion']) ?></a>
+    <h1><?= htmlspecialchars($t['obs_titre']) ?></h1>
+
+    <h2><?= htmlspecialchars($t['obs_nouvelle']) ?></h2>
     <form method="post">
-        <label>Plongée
+        <label><?= htmlspecialchars($t['obs_plongee']) ?>
             <select name="plongee" required>
                 <?php foreach ($plongees as $p) { ?>
                     <option value="<?= (int)$p['id'] ?>"><?= htmlspecialchars($p['date_plongee']) ?> - <?= htmlspecialchars($p['site']) ?></option>
                 <?php } ?>
             </select>
         </label><br>
-        <label>Espèce
+        <label><?= htmlspecialchars($t['obs_espece']) ?>
             <select name="espece" required>
                 <?php foreach ($especes as $e) { ?>
                     <option value="<?= (int)$e['id'] ?>"><?= htmlspecialchars($e['Nom_commun']) ?></option>
                 <?php } ?>
             </select>
         </label><br>
-        <label>Date <input type="date" name="date" required></label><br>
-        <label>Lieu <input type="text" name="lieu" maxlength="80"></label><br>
-        <button type="submit">Enregistrer</button>
+        <label><?= htmlspecialchars($t['date']) ?> <input type="date" name="date" required></label><br>
+        <label><?= htmlspecialchars($t['lieu']) ?> <input type="text" name="lieu" maxlength="80"></label><br>
+        <button type="submit"><?= htmlspecialchars($t['enregistrer']) ?></button>
     </form>
 
     <table border="1">
         <tr>
-            <th>Date</th>
-            <th>Espèce</th>
-            <th>Site</th>
-            <th>Lieu</th>
+            <th><?= htmlspecialchars($t['date']) ?></th>
+            <th><?= htmlspecialchars($t['obs_espece']) ?></th>
+            <th><?= htmlspecialchars($t['site']) ?></th>
+            <th><?= htmlspecialchars($t['lieu']) ?></th>
             <th></th>
         </tr>
         <?php foreach ($observations as $o) { ?>
@@ -162,7 +169,7 @@ $plongees = $repo->plongees($idUtilisateur);
                     <form method="post">
                         <input type="hidden" name="action" value="supprimer">
                         <input type="hidden" name="id" value="<?= (int)$o->id ?>">
-                        <button type="submit">Supprimer</button>
+                        <button type="submit"><?= htmlspecialchars($t['supprimer']) ?></button>
                     </form>
                 </td>
             </tr>
