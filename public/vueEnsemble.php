@@ -7,8 +7,7 @@
  * POO : classe VueEnsemble qui regroupe les statistiques d'un utilisateur.
  */
 require_once __DIR__ . '/traduction.php';
-session_start();
-require_once __DIR__ . '/../src/sessionManager.php';
+require_once __DIR__ . '/sessionManager.php';
 SessionManager::demarrer();
 
 if (!isset($_SESSION['id_utilisateur'])) {

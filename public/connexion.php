@@ -3,13 +3,10 @@
 // Si la personne n'a pas de compte, elle peut en créer un (inscription).
 // Textes et messages d'erreur traduits (FR/EN) selon le cookie 'language' (voir traduction.php).
 require_once __DIR__ . '/traduction.php';
-session_start();
 require_once __DIR__ . '/../src/db/User.php';
 require_once __DIR__ . '/../src/db/UserManager.php';
-require_once __DIR__ . '/../src/sessionManager.php';
+require_once __DIR__ . '/sessionManager.php';
 SessionManager::demarrer();
-require_once __DIR__ . '/../src/User.php';
-require_once __DIR__ . '/../src/UserManager.php';
 
 const DATABASE_CONFIGURATION_FILE = __DIR__ . '/../config/database.ini'; //connexion a la BD
 
@@ -117,6 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { //traitement du formulaire
     <a href="index.php"><?= htmlspecialchars($t['accueil']) ?></a>
     <?php if (isset($_SESSION['id_utilisateur'])) { ?>
         <a href="connexion.php?deconnexion=1"><?= htmlspecialchars($t['deconnexion']) ?></a>
+    <?php } ?>
     <a href="index.php">Accueil</a>
     <?php if (SessionManager::estConnecte()) { ?>
         <a href="connexion.php?deconnexion=1">Se déconnecter</a>
