@@ -3,8 +3,11 @@
  * Page "Vue d'ensemble" : résumé chiffré de l'activité de l'utilisateur.
  * - Nombre de plongées, d'observations, d'espèces observées, de favoris et d'espèces au catalogue.
  * Données calculées depuis la base (tables Plongee, Observation, Favori, Especes).
+ * Textes traduits (FR/EN) selon le cookie 'language' (voir traduction.php).
  * POO : classe VueEnsemble qui regroupe les statistiques d'un utilisateur.
  */
+require_once __DIR__ . '/traduction.php';
+session_start();
 require_once __DIR__ . '/../src/sessionManager.php';
 SessionManager::demarrer();
 
@@ -51,24 +54,29 @@ $vue = new VueEnsemble(Database::getConnexion(), $idUtilisateur);
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vue d'ensemble</title>
+    <title><?= htmlspecialchars($t['menu_vue_ensemble']) ?></title>
 </head>
 
 <body>
-    <a href="index.php">Accueil</a>
-    <a href="connexion.php?deconnexion=1">Se déconnecter</a>
-    <h1>Vue d'ensemble</h1>
+    <p>
+        <a href="<?= htmlspecialchars(lienLangue('fr')) ?>">Français</a> |
+        <a href="<?= htmlspecialchars(lienLangue('en')) ?>">English</a>
+    </p>
+
+    <a href="index.php"><?= htmlspecialchars($t['accueil']) ?></a>
+    <a href="connexion.php?deconnexion=1"><?= htmlspecialchars($t['deconnexion']) ?></a>
+    <h1><?= htmlspecialchars($t['menu_vue_ensemble']) ?></h1>
 
     <ul>
-        <li>Plongées : <?= $vue->nbPlongees() ?></li>
-        <li>Observations : <?= $vue->nbObservations() ?></li>
-        <li>Espèces observées : <?= $vue->nbEspecesObservees() ?> sur <?= $vue->nbEspeces() ?></li>
-        <li>Espèces favorites : <?= $vue->nbFavoris() ?></li>
+        <li><?= htmlspecialchars($t['vue_plongees']) ?> : <?= $vue->nbPlongees() ?></li>
+        <li><?= htmlspecialchars($t['vue_observations']) ?> : <?= $vue->nbObservations() ?></li>
+        <li><?= htmlspecialchars($t['vue_especes_observees']) ?> : <?= $vue->nbEspecesObservees() ?> <?= htmlspecialchars($t['vue_sur']) ?> <?= $vue->nbEspeces() ?></li>
+        <li><?= htmlspecialchars($t['vue_favoris']) ?> : <?= $vue->nbFavoris() ?></li>
     </ul>
 </body>
 

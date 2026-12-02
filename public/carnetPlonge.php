@@ -3,6 +3,9 @@
 // - liste les plongées de l'utilisateur connecté (données de la BD)
 // - formulaire pour ajouter une plongée (site, date, prof. max, durée, temps au fond, température, visibilité, note /5, notes perso)
 // - liens vers les autres pages
+// Textes traduits (FR/EN) selon le cookie 'language' (voir traduction.php).
+require_once __DIR__ . '/traduction.php';
+session_start();
 require_once __DIR__ . '/../src/sessionManager.php';
 SessionManager::demarrer();
 
@@ -79,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { //formulaire d'ajout
     $site = (int)($_POST['site'] ?? 0);
 
     if (!$repo->siteExiste($site)) {
-        $erreurs[] = "Site de plongée invalide.";
+        $erreurs[] = $t['err_site'];
     } else {
         $repo->ajouter([
             'date'  => $_POST['date'] ?? '',
@@ -103,60 +106,65 @@ $sites = $afficherForm ? $repo->sites() : [];
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carnet de plongée</title>
+    <title><?= htmlspecialchars($t['menu_carnet']) ?></title>
 </head>
 
 <body>
-    <a href="index.php">Accueil</a>
-    <a href="especeFav.php">Espèces favorites</a>
-    <a href="connexion.php?deconnexion=1">Se déconnecter</a>
-    <h1>Mon carnet de plongée</h1>
+    <p>
+        <a href="<?= htmlspecialchars(lienLangue('fr')) ?>">Français</a> |
+        <a href="<?= htmlspecialchars(lienLangue('en')) ?>">English</a>
+    </p>
+
+    <a href="index.php"><?= htmlspecialchars($t['accueil']) ?></a>
+    <a href="especeFav.php"><?= htmlspecialchars($t['menu_favoris']) ?></a>
+    <a href="connexion.php?deconnexion=1"><?= htmlspecialchars($t['deconnexion']) ?></a>
+    <h1><?= htmlspecialchars($t['carnet_titre']) ?></h1>
 
     <?php foreach ($erreurs as $e) { ?>
         <p style="color:red"><?= htmlspecialchars($e) ?></p>
     <?php } ?>
 
     <?php if (!$afficherForm) { ?>
-        <a href="carnetPlonge.php?ajouter=1"><button>Ajouter une plongée</button></a>
+        <a href="carnetPlonge.php?ajouter=1"><button><?= htmlspecialchars($t['carnet_ajouter']) ?></button></a>
     <?php } else { ?>
-        <h2>Nouvelle plongée</h2>
+        <h2><?= htmlspecialchars($t['carnet_nouvelle']) ?></h2>
         <form method="post">
-            <label>Site
+            <label><?= htmlspecialchars($t['site']) ?>
                 <select name="site" required>
                     <?php foreach ($sites as $s) { ?>
                         <option value="<?= (int)$s['id'] ?>"><?= htmlspecialchars($s['Nom']) ?></option> <!--htmlspecialchers pour échaper les caractères spéciaux-->
                     <?php } ?>
                 </select>
             </label><br>
-            <label>Date <input type="date" name="date" required></label><br>
-            <label>Profondeur max (m) <input type="number" name="prof" min="0" required></label><br>
-            <label>Durée <input type="time" name="duree" step="1" required></label><br>
-            <label>Temps au fond <input type="time" name="fond" step="1" required></label><br>
-            <label>Température (°C) <input type="number" step="0.1" name="temp" required></label><br>
-            <label>Visibilité (m) <input type="number" step="0.1" name="visi" required></label><br>
-            <label>Note /5 <input type="number" name="note" min="0" max="5" required></label><br>
-            <label>Notes <textarea name="notes" maxlength="500"></textarea></label><br>
-            <button type="submit">Enregistrer</button>
-            <a href="carnetPlonge.php">Annuler</a>
+            <label><?= htmlspecialchars($t['date']) ?> <input type="date" name="date" required></label><br>
+            <label><?= htmlspecialchars($t['carnet_prof']) ?> <input type="number" name="prof" min="0" required></label><br>
+            <label><?= htmlspecialchars($t['carnet_duree']) ?> <input type="time" name="duree" step="1" required></label><br>
+            <label><?= htmlspecialchars($t['carnet_fond']) ?> <input type="time" name="fond" step="1" required></label><br>
+            <label><?= htmlspecialchars($t['carnet_temp']) ?> <input type="number" step="0.1" name="temp" required></label><br>
+            <label><?= htmlspecialchars($t['carnet_visi']) ?> <input type="number" step="0.1" name="visi" required></label><br>
+            <label><?= htmlspecialchars($t['carnet_note']) ?> <input type="number" name="note" min="0" max="5" required></label><br>
+            <label><?= htmlspecialchars($t['carnet_notes']) ?> <textarea name="notes" maxlength="500"></textarea></label><br>
+            <button type="submit"><?= htmlspecialchars($t['enregistrer']) ?></button>
+            <a href="carnetPlonge.php"><?= htmlspecialchars($t['annuler']) ?></a>
         </form>
     <?php } ?>
 
     <table border="1">
         <tr>
-            <th>Site</th>
-            <th>Date</th>
-            <th>Prof. max (m)</th>
-            <th>Durée</th>
-            <th>Temps au fond</th>
-            <th>Temp. (°C)</th>
-            <th>Visibilité (m)</th>
-            <th>Note /5</th>
-            <th>Notes</th>
+            <th><?= htmlspecialchars($t['site']) ?></th>
+            <th><?= htmlspecialchars($t['date']) ?></th>
+            <th><?= htmlspecialchars($t['carnet_col_prof']) ?></th>
+            <th><?= htmlspecialchars($t['carnet_duree']) ?></th>
+            <th><?= htmlspecialchars($t['carnet_fond']) ?></th>
+            <th><?= htmlspecialchars($t['carnet_col_temp']) ?></th>
+            <th><?= htmlspecialchars($t['carnet_visi']) ?></th>
+            <th><?= htmlspecialchars($t['carnet_note']) ?></th>
+            <th><?= htmlspecialchars($t['carnet_notes']) ?></th>
         </tr>
         <?php foreach ($plongees as $p) { ?>
             <tr>

@@ -3,6 +3,9 @@
 // - affiche les espèces favorites de l'utilisateur connecté
 // - permet d'en ajouter (par recherche) ou d'en supprimer
 // Données récupérées dans la base de données.
+// Textes traduits (FR/EN) selon le cookie 'language' (voir traduction.php).
+require_once __DIR__ . '/traduction.php';
+session_start();
 require_once __DIR__ . '/../src/sessionManager.php';
 SessionManager::demarrer();
 
@@ -89,23 +92,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $favoris = $repo->lister($idUtilisateur);
-$terme = trim(strip_tags($_GET['recherche'] ?? ''));
+$terme = is_string($_GET['recherche'] ?? null) ? trim(strip_tags($_GET['recherche'])) : '';
 $resultats = $terme !== '' ? $repo->rechercher($terme) : [];
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espèces favorites</title>
+    <title><?= htmlspecialchars($t['menu_favoris']) ?></title>
 </head>
 
 <body>
-    <a href="index.php">Accueil</a>
-    <a href="connexion.php?deconnexion=1">Se déconnecter</a>
-    <h1>Mes espèces favorites</h1>
+    <p>
+        <a href="<?= htmlspecialchars(lienLangue('fr')) ?>">Français</a> |
+        <a href="<?= htmlspecialchars(lienLangue('en')) ?>">English</a>
+    </p>
+
+    <a href="index.php"><?= htmlspecialchars($t['accueil']) ?></a>
+    <a href="connexion.php?deconnexion=1"><?= htmlspecialchars($t['deconnexion']) ?></a>
+    <h1><?= htmlspecialchars($t['fav_titre']) ?></h1>
 
     <ul>
         <?php foreach ($favoris as $e) { ?>
@@ -115,16 +123,16 @@ $resultats = $terme !== '' ? $repo->rechercher($terme) : [];
                 <form method="post" style="display:inline">
                     <input type="hidden" name="action" value="supprimer">
                     <input type="hidden" name="id_espece" value="<?= (int)$e['id'] ?>">
-                    <button type="submit">Supprimer</button>
+                    <button type="submit"><?= htmlspecialchars($t['supprimer']) ?></button>
                 </form>
             </li>
         <?php } ?>
     </ul>
 
-    <h2>Ajouter un favori</h2>
+    <h2><?= htmlspecialchars($t['fav_ajouter_titre']) ?></h2>
     <form method="get">
         <input type="text" name="recherche" value="<?= htmlspecialchars($terme) ?>">
-        <button type="submit">Rechercher</button>
+        <button type="submit"><?= htmlspecialchars($t['rechercher']) ?></button>
     </form>
 
     <ul>
@@ -134,7 +142,7 @@ $resultats = $terme !== '' ? $repo->rechercher($terme) : [];
                 <form method="post" style="display:inline">
                     <input type="hidden" name="action" value="ajouter">
                     <input type="hidden" name="id_espece" value="<?= (int)$e['id'] ?>">
-                    <button type="submit">Ajouter</button>
+                    <button type="submit"><?= htmlspecialchars($t['ajouter']) ?></button>
                 </form>
             </li>
         <?php } ?>
