@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/i18n.php'; // langue (cookie) et traductions : doit rester avant tout affichage
+require_once __DIR__ . '/traduction.php'; // langue (cookie) et traductions : doit rester avant tout affichage
 
 const DATABASE_CONFIGURATION_FILE = __DIR__ . '/../config/database.ini';
 
