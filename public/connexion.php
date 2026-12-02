@@ -1,9 +1,10 @@
 <?php
 // Formulaire de connexion : demande adresse e-mail et mot de passe.
 // Si la personne n'a pas de compte, elle peut en créer un (inscription).
-session_start();
-require_once __DIR__ . '/../src/db/User.php';
-require_once __DIR__ . '/../src/db/UserManager.php';
+require_once __DIR__ . '/../src/sessionManager.php';
+SessionManager::demarrer();
+require_once __DIR__ . '/../src/User.php';
+require_once __DIR__ . '/../src/UserManager.php';
 
 const DATABASE_CONFIGURATION_FILE = __DIR__ . '/../config/database.ini'; //connexion a la BD
 
@@ -47,8 +48,7 @@ $repo = new UserManager($pdo);
 $erreurs = [];
 
 if (isset($_GET['deconnexion'])) { //Déconnexion
-    $_SESSION = [];
-    session_destroy();
+    SessionManager::deconnecter();
     header('Location: connexion.php');
     exit;
 }
@@ -78,16 +78,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { //traitement du formulaire
         if (empty($erreurs)) {
             $user = new User(null, $nom, $prenom, $email, $mdp);
             $id = $repo->inscrire($user);
-            session_regenerate_id(true);
-            $_SESSION['id_utilisateur'] = $id;
+            SessionManager::connecter($id);
             header('Location: carnetPlonge.php');
             exit;
         }
     } elseif ($action === 'connexion' && empty($erreurs)) {
         $id = $repo->connecter($email, $mdp);
         if ($id !== null) {
-            session_regenerate_id(true);
-            $_SESSION['id_utilisateur'] = $id;
+            SessionManager::connecter($id);
             header('Location: carnetPlonge.php');
             exit;
         }
@@ -107,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { //traitement du formulaire
 
 <body>
     <a href="index.php">Accueil</a>
-    <?php if (isset($_SESSION['id_utilisateur'])) { ?>
+    <?php if (SessionManager::estConnecte()) { ?>
         <a href="connexion.php?deconnexion=1">Se déconnecter</a>
     <?php } ?>
     <h1>Connexion</h1>

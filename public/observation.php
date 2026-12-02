@@ -5,7 +5,8 @@
  * Données lues et écrites dans la table Observation.
  * POO : classe Observation + ObservationRepository.
  */
-session_start();
+require_once __DIR__ . '/../src/sessionManager.php';
+SessionManager::demarrer();
 
 if (!isset($_SESSION['id_utilisateur'])) {
     header('Location: connexion.php');

@@ -3,7 +3,8 @@
 // - liste les plongées de l'utilisateur connecté (données de la BD)
 // - formulaire pour ajouter une plongée (site, date, prof. max, durée, temps au fond, température, visibilité, note /5, notes perso)
 // - liens vers les autres pages
-session_start();
+require_once __DIR__ . '/../src/sessionManager.php';
+SessionManager::demarrer();
 
 if (!isset($_SESSION['id_utilisateur'])) {
     header('Location: connexion.php');

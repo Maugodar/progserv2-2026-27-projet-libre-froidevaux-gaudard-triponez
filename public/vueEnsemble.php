@@ -5,7 +5,8 @@
  * Données calculées depuis la base (tables Plongee, Observation, Favori, Especes).
  * POO : classe VueEnsemble qui regroupe les statistiques d'un utilisateur.
  */
-session_start();
+require_once __DIR__ . '/../src/sessionManager.php';
+SessionManager::demarrer();
 
 if (!isset($_SESSION['id_utilisateur'])) {
     header('Location: connexion.php');
