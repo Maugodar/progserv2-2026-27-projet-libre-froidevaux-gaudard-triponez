@@ -8,6 +8,8 @@
  */
 require_once __DIR__ . '/traduction.php';
 session_start();
+require_once __DIR__ . '/../src/sessionManager.php';
+SessionManager::demarrer();
 
 if (!isset($_SESSION['id_utilisateur'])) {
     header('Location: connexion.php');
