@@ -3,7 +3,8 @@
 // - affiche les espèces favorites de l'utilisateur connecté
 // - permet d'en ajouter (par recherche) ou d'en supprimer
 // Données récupérées dans la base de données.
-session_start();
+require_once __DIR__ . '/../src/sessionManager.php';
+SessionManager::demarrer();
 
 if (!isset($_SESSION['id_utilisateur'])) {
     header('Location: connexion.php');
